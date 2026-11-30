@@ -25,3 +25,5 @@ tmp/
 results/benchmarks/archive/
 
 *.mp4
+.idea/
+.venv/
