@@ -1,0 +1,29 @@
+{
+  "mse": 0.0008097079116851091,
+  "mae": 0.019924022257328033,
+  "ssim": 0.7787948846817017,
+  "edge_mse": 0.0008566788164898753,
+  "stage": "diagnostic_train_only",
+  "baseline_mse": 0.009078667499125004,
+  "baseline_edge_mse": 0.0018948297947645187,
+  "mse_ratio_to_baseline": 0.08918797224760056,
+  "train_files": [
+    "maps/train/930.jpg",
+    "maps/train/843.jpg",
+    "maps/train/918.jpg",
+    "maps/train/954.jpg",
+    "maps/train/617.jpg",
+    "maps/train/221.jpg",
+    "maps/train/899.jpg",
+    "maps/train/466.jpg",
+    "maps/train/475.jpg",
+    "maps/train/881.jpg",
+    "maps/train/410.jpg",
+    "maps/train/1047.jpg",
+    "maps/train/505.jpg",
+    "maps/train/613.jpg",
+    "maps/train/847.jpg",
+    "maps/train/600.jpg"
+  ],
+  "note": "Oceniono te same 16 map, ktore uczestniczyly w treningu. Bez testu."
+}

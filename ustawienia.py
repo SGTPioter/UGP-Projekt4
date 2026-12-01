@@ -10,11 +10,29 @@ KATALOG_WYNIKOW = KATALOG_PROJEKTU / "wyniki"
 
 ROZMIAR_OBRAZU = 64
 WYMIARY_UKRYTE = [2, 8, 16, 32]
-ZIARNA_TRENINGU = [42]  # Np. [42, 123, 2026], jesli chcesz powtorzyc eksperyment.
+ZIARNA_TRENINGU = [42, 123, 2026]
 ZIARNO_PODZIALU = 42
 UDZIAL_WALIDACJI = 0.2
-EPOKI = 1000
+EPOKI = 200
 BATCH_SIZE = 32
-LEARNING_RATE = 0.001
+LEARNING_RATE = 0.0003
 BETA_KL = 1.0  # VAE: suma bledow pikseli + beta * KL (potem srednia po batchu).
 CIERPLIWOSC = 15
+
+# Etapy przygotowawcze uruchamiane guzikiem Run.
+WAGA_KRAWEDZI = 2.0
+SKALA_STRATY = 64 * 64 * 3  # Stala: zmiana rozdzielczosci nie zmienia sily KL.
+EPOKI_DIAGNOSTYKI = 300
+LICZBA_MAP_DIAGNOSTYKI = 16
+EPOKI_DOBORU = 150
+PLIK_WYBORU = KATALOG_WYNIKOW / 'wybrana_konfiguracja.json'
+# None = skrypt 03 sam wybierze najnowszy kompletny eksperyment.
+EKSPERYMENT_DO_ANALIZY = None
+
+# Generator ilustracji dziala z zapisanymi modelami, bez treningu.
+KATALOG_ILUSTRACJI = KATALOG_PROJEKTU / 'reports' / 'ilustracje'
+ZIARNO_ILUSTRACJI = 42
+LICZBA_MAP_ILUSTRACJI = 4
+# None = deterministyczny wybor wedlug wygladu oryginalow.
+# Mozesz wpisac np. [0, 274, 548, 822], aby wskazac konkretne mapy testowe.
+INDEKSY_MAP_ILUSTRACJI = None

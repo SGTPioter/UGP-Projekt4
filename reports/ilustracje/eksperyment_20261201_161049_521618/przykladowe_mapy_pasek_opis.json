@@ -1,0 +1,32 @@
+{
+  "source": "C:\\Users\\piotr\\Downloads\\firefo\\maps.tar.gz",
+  "selection": "Szesc wskazanych indeksow testowych; wybor ilustracyjny, nie proba losowa.",
+  "maps": [
+    {
+      "test_index": 0,
+      "file": "maps/val/1.jpg"
+    },
+    {
+      "test_index": 274,
+      "file": "maps/val/257.jpg"
+    },
+    {
+      "test_index": 374,
+      "file": "maps/val/347.jpg"
+    },
+    {
+      "test_index": 403,
+      "file": "maps/val/373.jpg"
+    },
+    {
+      "test_index": 548,
+      "file": "maps/val/503.jpg"
+    },
+    {
+      "test_index": 822,
+      "file": "maps/val/750.jpg"
+    }
+  ],
+  "crop": "Prawa polowa pary: mapa. Bez zmian kolorow.",
+  "model_image_size": 64
+}

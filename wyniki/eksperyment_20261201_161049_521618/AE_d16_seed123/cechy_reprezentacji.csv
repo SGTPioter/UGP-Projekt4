@@ -1,0 +1,5 @@
+﻿model,latent_dim,seed,feature,knn_k,knn_mae,constant_baseline_mae
+AE,16,123,srednia_jasnosc_RGB,5,0.005524329756995584,0.03071034500575037
+AE,16,123,udzial_niebieskich_pikseli,5,0.01402977003642987,0.14595407892485726
+AE,16,123,udzial_zielonych_pikseli,5,0.03702488188752274,0.13918035868858153
+AE,16,123,srednia_roznica_sasiednich_pikseli,5,0.0040050991672184325,0.004411930478375272

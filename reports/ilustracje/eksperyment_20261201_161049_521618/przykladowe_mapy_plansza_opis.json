@@ -1,0 +1,104 @@
+{
+  "source": "C:\\Users\\piotr\\Downloads\\firefo\\maps.tar.gz",
+  "selection": "Ilustracyjny dobor po 6 map z czterech grup kolorystycznych (miejskie, duze drogi, zielen, woda); w grupach roznorodnosc ukladu barw i zmian pikseli. Progi RGB nie sa etykietami terenu. Nie jest proba losowa.",
+  "maps": [
+    {
+      "test_index": 0,
+      "file": "maps/val/1.jpg"
+    },
+    {
+      "test_index": 1094,
+      "file": "maps/val/996.jpg"
+    },
+    {
+      "test_index": 493,
+      "file": "maps/val/454.jpg"
+    },
+    {
+      "test_index": 924,
+      "file": "maps/val/842.jpg"
+    },
+    {
+      "test_index": 71,
+      "file": "maps/val/1062.jpg"
+    },
+    {
+      "test_index": 940,
+      "file": "maps/val/857.jpg"
+    },
+    {
+      "test_index": 403,
+      "file": "maps/val/373.jpg"
+    },
+    {
+      "test_index": 49,
+      "file": "maps/val/1042.jpg"
+    },
+    {
+      "test_index": 562,
+      "file": "maps/val/516.jpg"
+    },
+    {
+      "test_index": 842,
+      "file": "maps/val/769.jpg"
+    },
+    {
+      "test_index": 691,
+      "file": "maps/val/632.jpg"
+    },
+    {
+      "test_index": 958,
+      "file": "maps/val/873.jpg"
+    },
+    {
+      "test_index": 374,
+      "file": "maps/val/347.jpg"
+    },
+    {
+      "test_index": 708,
+      "file": "maps/val/648.jpg"
+    },
+    {
+      "test_index": 83,
+      "file": "maps/val/1073.jpg"
+    },
+    {
+      "test_index": 482,
+      "file": "maps/val/444.jpg"
+    },
+    {
+      "test_index": 64,
+      "file": "maps/val/1056.jpg"
+    },
+    {
+      "test_index": 267,
+      "file": "maps/val/250.jpg"
+    },
+    {
+      "test_index": 743,
+      "file": "maps/val/68.jpg"
+    },
+    {
+      "test_index": 148,
+      "file": "maps/val/143.jpg"
+    },
+    {
+      "test_index": 188,
+      "file": "maps/val/18.jpg"
+    },
+    {
+      "test_index": 217,
+      "file": "maps/val/205.jpg"
+    },
+    {
+      "test_index": 199,
+      "file": "maps/val/19.jpg"
+    },
+    {
+      "test_index": 530,
+      "file": "maps/val/488.jpg"
+    }
+  ],
+  "layout": "6 kolumn x 4 wiersze, pozioma strona A4, 300 dpi; bez podpisow",
+  "crop": "Prawa polowa pary. Oryginalna kolorystyka i caly wycinek mapy."
+}
