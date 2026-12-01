@@ -1,0 +1,16 @@
+{
+  "evaluation": "Rekonstrukcja VAE z mu; AE z deterministycznego kodu. Test niewykorzystywany w fit.",
+  "loss": "Trening: srednia z sumy kwadratow bledow RGB + beta*KL; AE ma KL=0.",
+  "vae_validation": "Walidacja VAE dekoduje mu, wiec nie jest estymata pelnego oczekiwanego ELBO.",
+  "selection": "Early stopping wedlug val_loss kazdego modelu; porownujemy wspolne metryki testowe.",
+  "pca": "Osobne PCA dopasowane na treningu; osie AE i VAE nie sa wspolnym ukladem wspolrzednych.",
+  "color": "1 minus srednia jasnosc RGB; nie jest to gestosc ulic.",
+  "generation": "MSE i SSIM oceniaja rekonstrukcje. Nie dowodza poprawnosci nowych sieci ulic.",
+  "limitations": [
+    "Brak gwarancji przestrzennej niezaleznosci oficjalnych wycinkow: brak wspolrzednych w JPG.",
+    "Mapy sa niskokontrastowe: dobra metryka nie gwarantuje zachowania drobnych ulic.",
+    "VAE moze tworzyc rozmyte obrazy lub ignorowac kod; sprawdz generacje, interpolacje i KL.",
+    "Prosty AE nie narzuca N(0,I), dlatego jego losowe kody moga byc poza obszarem treningowym.",
+    "Wyniki z jednym ziarnem nie pozwalaja ocenic zmiennosci pomiedzy treningami."
+  ]
+}
