@@ -35,14 +35,17 @@ def main():
     folder = root/datetime.now().strftime('dobor_%Y%m%d_%H%M%S_%f')
     folder.mkdir(parents=True)
     dane128, opis128 = wczytaj_dane(u.SCIEZKA_DANYCH, 128, u.ZIARNO_PODZIALU,
-                                    u.UDZIAL_WALIDACJI, args.limit, wczytaj_test=False)
+                                    u.UDZIAL_WALIDACJI, args.limit, wczytaj_test=False,
+                                    sposob_podzialu=u.SPOSOB_PODZIALU, test=u.UDZIAL_TESTU)
+    print(f"Podzial 70/15/15: {opis128['counts']}; test nie jest odczytywany.", flush=True)
     cel = dane128['validation']
     idx = np.linspace(0, len(cel)-1, min(8, len(cel)), dtype=int)
     wyniki, wiersze, etykiety, opisy = [], [cel[idx]], ['Oryginal 128'], {}
     for rozmiar in (64, 128):
         dane, opis = (dane128, opis128) if rozmiar == 128 else wczytaj_dane(
             u.SCIEZKA_DANYCH, 64, u.ZIARNO_PODZIALU, u.UDZIAL_WALIDACJI,
-            args.limit, wczytaj_test=False)
+            args.limit, wczytaj_test=False,
+            sposob_podzialu=u.SPOSOB_PODZIALU, test=u.UDZIAL_TESTU)
         opisy[rozmiar] = opis
         for waga in (0.0, u.WAGA_KRAWEDZI):
             nazwa = f'AE_d16_size{rozmiar}_edge{waga:g}'

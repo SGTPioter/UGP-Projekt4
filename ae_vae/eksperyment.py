@@ -34,7 +34,9 @@ def dane_eksperymentu(config, nowa_sciezka=None):
     opis = config['data']
     dane, nowy = wczytaj_dane(nowa_sciezka or opis['source'], opis['image_size'],
                               opis['split_seed'], opis['validation_fraction'],
-                              opis['limit'], opis['side'])
+                              opis['limit'], opis['side'],
+                              sposob_podzialu=opis.get('split_strategy','original_folders'),
+                              test=opis.get('test_fraction') or 0.15)
     if nowy['sha256_preprocessed'] != opis['sha256_preprocessed']:
         raise ValueError('Dane lub podzial roznia sie od zapisanego eksperymentu.')
     return dane

@@ -68,7 +68,9 @@ def main():
     source=Path(config['data']['source'])
     if not source.exists(): source=u.SCIEZKA_DANYCH
     data,description=wczytaj_dane(source,rozmiar=64,
-        ziarno=config['data']['split_seed'],walidacja=config['data']['validation_fraction'])
+        ziarno=config['data']['split_seed'],walidacja=config['data']['validation_fraction'],
+        sposob_podzialu=config['data'].get('split_strategy','original_folders'),
+        test=config['data'].get('test_fraction') or .15)
     idx=wybierz_roznorodne(data['test'])
     names=[description['files']['test'][i] for i in idx]
     raw={}

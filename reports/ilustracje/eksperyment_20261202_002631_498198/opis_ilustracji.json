@@ -1,0 +1,117 @@
+{
+  "experiment": "C:\\Users\\piotr\\OneDrive\\Pulpit\\UGP-Projekt4\\wyniki\\eksperyment_20261202_002631_498198",
+  "seed": 42,
+  "selection": "Wybór ilustracyjny na podstawie oryginałów, bez błędów modeli; nie jest próbą losową.",
+  "maps": [
+    {
+      "test_index": 0,
+      "test_file": "maps/train/523.jpg",
+      "reason": "Stały indeks 0"
+    },
+    {
+      "test_index": 77,
+      "test_file": "maps/train/78.jpg",
+      "reason": "Najwięcej niebieskich pikseli"
+    },
+    {
+      "test_index": 290,
+      "test_file": "maps/train/986.jpg",
+      "reason": "Najwięcej zielonych pikseli"
+    },
+    {
+      "test_index": 263,
+      "test_file": "maps/val/373.jpg",
+      "reason": "Najwięcej pomarańczowych pikseli"
+    }
+  ],
+  "latent_dims": [
+    2,
+    8,
+    16,
+    32
+  ],
+  "vae_reconstruction": "Dekodowanie średniej μ, bez losowania.",
+  "training_performed": false,
+  "copied_images": [
+    {
+      "source": "C:\\Users\\piotr\\OneDrive\\Pulpit\\UGP-Projekt4\\wyniki\\eksperyment_20261202_002631_498198\\porownanie_metryk.png",
+      "copy": "porownanie_metryk.png"
+    },
+    {
+      "source": "C:\\Users\\piotr\\OneDrive\\Pulpit\\UGP-Projekt4\\wyniki\\eksperyment_20261202_002631_498198\\cechy_reprezentacji.png",
+      "copy": "cechy_reprezentacji.png"
+    },
+    {
+      "source": "C:\\Users\\piotr\\OneDrive\\Pulpit\\UGP-Projekt4\\wyniki\\eksperyment_20261202_002631_498198\\d2_seed42_latent.png",
+      "copy": "d2_seed42_latent.png"
+    },
+    {
+      "source": "C:\\Users\\piotr\\OneDrive\\Pulpit\\UGP-Projekt4\\wyniki\\eksperyment_20261202_002631_498198\\d2_seed42_generowanie.png",
+      "copy": "d2_seed42_generowanie.png"
+    },
+    {
+      "source": "C:\\Users\\piotr\\OneDrive\\Pulpit\\UGP-Projekt4\\wyniki\\eksperyment_20261202_002631_498198\\d2_seed42_interpolacja.png",
+      "copy": "d2_seed42_interpolacja.png"
+    },
+    {
+      "source": "C:\\Users\\piotr\\OneDrive\\Pulpit\\UGP-Projekt4\\wyniki\\eksperyment_20261202_002631_498198\\d2_seed42_rekonstrukcje.png",
+      "copy": "d2_seed42_rekonstrukcje.png"
+    },
+    {
+      "source": "C:\\Users\\piotr\\OneDrive\\Pulpit\\UGP-Projekt4\\wyniki\\eksperyment_20261202_002631_498198\\d8_seed42_latent.png",
+      "copy": "d8_seed42_latent.png"
+    },
+    {
+      "source": "C:\\Users\\piotr\\OneDrive\\Pulpit\\UGP-Projekt4\\wyniki\\eksperyment_20261202_002631_498198\\d8_seed42_generowanie.png",
+      "copy": "d8_seed42_generowanie.png"
+    },
+    {
+      "source": "C:\\Users\\piotr\\OneDrive\\Pulpit\\UGP-Projekt4\\wyniki\\eksperyment_20261202_002631_498198\\d8_seed42_interpolacja.png",
+      "copy": "d8_seed42_interpolacja.png"
+    },
+    {
+      "source": "C:\\Users\\piotr\\OneDrive\\Pulpit\\UGP-Projekt4\\wyniki\\eksperyment_20261202_002631_498198\\d8_seed42_rekonstrukcje.png",
+      "copy": "d8_seed42_rekonstrukcje.png"
+    },
+    {
+      "source": "C:\\Users\\piotr\\OneDrive\\Pulpit\\UGP-Projekt4\\wyniki\\eksperyment_20261202_002631_498198\\d16_seed42_latent.png",
+      "copy": "d16_seed42_latent.png"
+    },
+    {
+      "source": "C:\\Users\\piotr\\OneDrive\\Pulpit\\UGP-Projekt4\\wyniki\\eksperyment_20261202_002631_498198\\d16_seed42_generowanie.png",
+      "copy": "d16_seed42_generowanie.png"
+    },
+    {
+      "source": "C:\\Users\\piotr\\OneDrive\\Pulpit\\UGP-Projekt4\\wyniki\\eksperyment_20261202_002631_498198\\d16_seed42_interpolacja.png",
+      "copy": "d16_seed42_interpolacja.png"
+    },
+    {
+      "source": "C:\\Users\\piotr\\OneDrive\\Pulpit\\UGP-Projekt4\\wyniki\\eksperyment_20261202_002631_498198\\d16_seed42_rekonstrukcje.png",
+      "copy": "d16_seed42_rekonstrukcje.png"
+    },
+    {
+      "source": "C:\\Users\\piotr\\OneDrive\\Pulpit\\UGP-Projekt4\\wyniki\\eksperyment_20261202_002631_498198\\d32_seed42_latent.png",
+      "copy": "d32_seed42_latent.png"
+    },
+    {
+      "source": "C:\\Users\\piotr\\OneDrive\\Pulpit\\UGP-Projekt4\\wyniki\\eksperyment_20261202_002631_498198\\d32_seed42_generowanie.png",
+      "copy": "d32_seed42_generowanie.png"
+    },
+    {
+      "source": "C:\\Users\\piotr\\OneDrive\\Pulpit\\UGP-Projekt4\\wyniki\\eksperyment_20261202_002631_498198\\d32_seed42_interpolacja.png",
+      "copy": "d32_seed42_interpolacja.png"
+    },
+    {
+      "source": "C:\\Users\\piotr\\OneDrive\\Pulpit\\UGP-Projekt4\\wyniki\\eksperyment_20261202_002631_498198\\d32_seed42_rekonstrukcje.png",
+      "copy": "d32_seed42_rekonstrukcje.png"
+    },
+    {
+      "source": "C:\\Users\\piotr\\OneDrive\\Pulpit\\UGP-Projekt4\\wyniki\\eksperyment_20261202_002631_498198\\AE_d16_seed42\\sasiedzi_latent.png",
+      "copy": "sasiedzi_AE_d16_seed42.png"
+    },
+    {
+      "source": "C:\\Users\\piotr\\OneDrive\\Pulpit\\UGP-Projekt4\\wyniki\\eksperyment_20261202_002631_498198\\VAE_d16_seed42\\sasiedzi_latent.png",
+      "copy": "sasiedzi_VAE_d16_seed42.png"
+    }
+  ]
+}

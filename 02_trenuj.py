@@ -51,6 +51,13 @@ def main():
         wybor = json.loads(plik_wyboru.read_text(encoding='utf-8'))
         if wybor.get('smoke_test') or wybor.get('architecture') != 'conv_v2':
             parser.error('Nieprawidlowa konfiguracja. Uruchom ponownie diagnostyka/05_dobierz_konfiguracje.py.')
+        wybrane_dane = wybor['data']
+        if (wybrane_dane.get('split_strategy') != u.SPOSOB_PODZIALU or
+                wybrane_dane.get('validation_fraction') != u.UDZIAL_WALIDACJI or
+                wybrane_dane.get('test_fraction') != u.UDZIAL_TESTU or
+                wybrane_dane.get('split_seed') != u.ZIARNO_PODZIALU):
+            parser.error('Dobor konfiguracji pochodzi z innego podzialu danych. '
+                         'Dla podzialu 70/15/15 uruchom najpierw diagnostyka/05_dobierz_konfiguracje.py.')
         if (wybor.get('learning_rate') != u.LEARNING_RATE or
                 wybor.get('loss_scale') != u.SKALA_STRATY or
                 wybor.get('batch_size') != args.batch_size):
@@ -64,7 +71,8 @@ def main():
     if edge_weight < 0 or not np.isfinite(edge_weight):
         parser.error('Waga krawedzi musi byc nieujemna i skonczona.')
     dane, opis = wczytaj_dane(args.data, args.image_size, u.ZIARNO_PODZIALU,
-                              u.UDZIAL_WALIDACJI, args.limit, args.side)
+                              u.UDZIAL_WALIDACJI, args.limit, args.side,
+                              sposob_podzialu=u.SPOSOB_PODZIALU, test=u.UDZIAL_TESTU)
     if wybor:
         # Skrot tych samych obrazow train+validation, bez dolaczania testu.
         skrot = hashlib.sha256()

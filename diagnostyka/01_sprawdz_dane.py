@@ -24,7 +24,8 @@ def main():
     parser.add_argument('--side', choices=['right', 'left', 'full'], default='right')
     args = parser.parse_args()
     dane, opis = wczytaj_dane(args.data, u.ROZMIAR_OBRAZU, u.ZIARNO_PODZIALU,
-                              u.UDZIAL_WALIDACJI, strona=args.side)
+                              u.UDZIAL_WALIDACJI, strona=args.side,
+                              sposob_podzialu=u.SPOSOB_PODZIALU, test=u.UDZIAL_TESTU)
     from ae_vae.ocena import podglad_danych
     folder = u.KATALOG_WYNIKOW / 'podglad'
     podglad_danych(dane, folder)

@@ -23,7 +23,8 @@ def main():
     parser.add_argument('--output', default=str(u.KATALOG_WYNIKOW))
     args = parser.parse_args()
     dane, opis = wczytaj_dane(u.SCIEZKA_DANYCH, 128, u.ZIARNO_PODZIALU,
-                              u.UDZIAL_WALIDACJI, wczytaj_test=False)
+                              u.UDZIAL_WALIDACJI, wczytaj_test=False,
+                              sposob_podzialu=u.SPOSOB_PODZIALU, test=u.UDZIAL_TESTU)
     # Probki z calego zakresu wyrazistosci krawedzi, zamiast samych pustych map wody.
     x = dane['train']
     sila = np.abs(np.diff(x, axis=1)).mean(axis=(1, 2, 3))

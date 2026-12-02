@@ -20,9 +20,13 @@ def zapisz_json(sciezka, dane):
     )
 
 
-def wczytaj_dane(sciezka, rozmiar=64, ziarno=42, walidacja=0.2,
-                 limit=None, strona="right", wczytaj_test=True):
-    """Oddzielamy walidacje z train; val/test z archiwum sluzy jako test.
+def wczytaj_dane(sciezka, rozmiar=64, ziarno=42, walidacja=0.15,
+                 limit=None, strona="right", wczytaj_test=True,
+                 sposob_podzialu='pooled_random_v1', test=0.15):
+    """Nowe przebiegi: wspolna pula train/val/test i losowy podzial 70/15/15.
+
+    original_folders zachowuje dokladny podzial dawnych eksperymentow.
+    Podzial losowy nie gwarantuje niezaleznosci geograficznej wycinkow.
 
     Limit jest tylko do sprawdzania programu. Nie uzywaj go w finalnym badaniu.
     Mozna podac strona='full' dla juz wydzielonych map.
@@ -37,6 +41,10 @@ def wczytaj_dane(sciezka, rozmiar=64, ziarno=42, walidacja=0.2,
         raise ValueError("Rozmiar obrazu musi byc >= 16 i podzielny przez 8.")
     if not 0 < walidacja < 1:
         raise ValueError("Udzial walidacji musi byc miedzy 0 a 1.")
+    if sposob_podzialu not in {'pooled_random_v1', 'original_folders'}:
+        raise ValueError(f'Nieznany sposob podzialu: {sposob_podzialu}')
+    if sposob_podzialu == 'pooled_random_v1' and not (0 < test < 1 and walidacja+test < 1):
+        raise ValueError('Udzialy walidacji i testu musza byc dodatnie i sumowac sie do mniej niz 1.')
     if limit is not None and limit < 8:
         raise ValueError("Limit musi wynosic co najmniej 8.")
 
@@ -70,23 +78,38 @@ def wczytaj_dane(sciezka, rozmiar=64, ziarno=42, walidacja=0.2,
                 if grupa in p.parts[:-1]:
                     grupy[grupa].append(nazwa)
                     break
-        test_grupa = 'test' if grupy['test'] else 'val'
-        if len(grupy['train']) < 8 or not grupy[test_grupa]:
-            raise ValueError(
-                "Oczekiwano obrazow w folderach train oraz val (lub test). "
-                "Podaj archiwum Maps albo katalog zawierajacy te foldery."
-            )
         rng = np.random.default_rng(ziarno)
-        trening = np.asarray(grupy['train'])[rng.permutation(len(grupy['train']))]
-        test = np.asarray(grupy[test_grupa])
-        if limit is not None:
-            trening = trening[:limit]
-            test = test[np.random.default_rng(ziarno + 1).permutation(len(test))][:limit]
-        n_val = max(1, round(len(trening) * walidacja))
-        if n_val >= len(trening):
-            raise ValueError("Za malo obrazow po podziale trening/walidacja.")
-        podzial = {"train": trening[n_val:].tolist(),
-                   "validation": trening[:n_val].tolist(), "test": test.tolist()}
+        if sposob_podzialu == 'pooled_random_v1':
+            pula = np.asarray(sorted(n for lista in grupy.values() for n in lista))
+            if len(pula) < 8:
+                raise ValueError('Oczekiwano co najmniej 8 obrazow w folderach train/val/test.')
+            pula = pula[rng.permutation(len(pula))]
+            if limit is not None:
+                pula = pula[:limit]
+            n_val = max(1, round(len(pula)*walidacja))
+            n_test = max(1, round(len(pula)*test))
+            if n_val+n_test >= len(pula):
+                raise ValueError('Za malo obrazow po podziale trening/walidacja/test.')
+            n_train = len(pula)-n_val-n_test
+            podzial = {'train':pula[:n_train].tolist(),
+                       'validation':pula[n_train:n_train+n_val].tolist(),
+                       'test':pula[n_train+n_val:].tolist()}
+            test_grupa = 'pooled_train_val_test'
+        else:
+            # Zgodnosc wsteczna: zachowaj kolejnosc i skrot starych danych.
+            test_grupa = 'test' if grupy['test'] else 'val'
+            if len(grupy['train']) < 8 or not grupy[test_grupa]:
+                raise ValueError('Oczekiwano obrazow w folderach train oraz val (lub test).')
+            trening = np.asarray(grupy['train'])[rng.permutation(len(grupy['train']))]
+            test_nazwy = np.asarray(grupy[test_grupa])
+            if limit is not None:
+                trening = trening[:limit]
+                test_nazwy = test_nazwy[np.random.default_rng(ziarno+1).permutation(len(test_nazwy))][:limit]
+            n_val = max(1, round(len(trening)*walidacja))
+            if n_val >= len(trening):
+                raise ValueError('Za malo obrazow po podziale trening/walidacja.')
+            podzial = {'train':trening[n_val:].tolist(),
+                       'validation':trening[:n_val].tolist(),'test':test_nazwy.tolist()}
         if isinstance(uchwyt, tarfile.TarFile):
             # GZIP: odczytujemy w kolejnosci polozenia w archiwum. Losowe cofanie
             # strumienia dla kazdego obrazu wymagaloby wielokrotnej dekompresji.
@@ -124,6 +147,10 @@ def wczytaj_dane(sciezka, rozmiar=64, ziarno=42, walidacja=0.2,
             obrazy[grupa] = np.stack(wynik).astype('float32') / 255.0
         opis = {"source": str(sciezka), "image_size": rozmiar, "side": strona,
                 "split_seed": ziarno, "validation_fraction": walidacja,
+                "split_strategy": sposob_podzialu,
+                "test_fraction": test if sposob_podzialu == 'pooled_random_v1' else None,
+                "training_fraction": 1-walidacja-test if sposob_podzialu == 'pooled_random_v1' else None,
+                "source_folder_counts": {k:len(v) for k,v in grupy.items()},
                 "limit": limit, "sha256_preprocessed": skrot.hexdigest(),
                 "files": podzial, "test_source_folder": test_grupa,
                 "counts": {k: len(v) for k, v in podzial.items()},
